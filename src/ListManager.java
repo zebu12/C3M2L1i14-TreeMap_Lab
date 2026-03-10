@@ -86,6 +86,20 @@ public class ListManager {
     /* TODO 7: If the first Entry doesn't exist or the Student is
         null, print an error message. */
 
+        System.out.println();
+        Map.Entry firstEntry = studentsMap.firstEntry();
+
+        if(firstEntry != null){
+            Student firstStudent = (Student)firstEntry.getValue();
+            if(firstStudent != null){
+                System.out.println(firstStudent);
+                return;
+            }
+        }
+        System.out.println("There are no students registered. ");
+
+
+
     }
 
     public void findLastStudent(){
@@ -101,6 +115,18 @@ public class ListManager {
 
         /* TODO 13: If the last Entry doesn't exist or the Student is
             null, print an error message. */
+
+        System.out.println();
+
+        Map.Entry lastEntry = studentsMap.lastEntry();
+        if(lastEntry != null){
+            Student lastStudent = (Student)lastEntry.getValue();
+            if(lastStudent != null){
+                System.out.println(lastStudent);
+                return;
+            }
+        }
+        System.out.println("There are no students registered. ");
 
     }
 
@@ -118,6 +144,17 @@ public class ListManager {
         /* TODO 19: If the higher entry is not found or the
             student is null, print "Student not found." */
 
+
+        Map.Entry nextEntry = studentsMap.higherEntry(searchString);
+        if(nextEntry != null){
+            Student nextStudent = (Student)nextEntry.getValue();
+            if(nextStudent != null){
+                System.out.println(nextStudent);
+                return;
+
+            }
+        }
+        System.out.println("There are no next students registered. ");
     }
 
 
@@ -134,5 +171,14 @@ public class ListManager {
 
         /* TODO 26: If the lower entry is not found or the student is
             null, print "Student not found." */
+        Map.Entry previousEntry = studentsMap.lowerEntry(searchString);
+        if(previousEntry != null){
+            Student previousStudent = (Student)previousEntry.getValue();
+            if(previousStudent != null){
+                System.out.println(previousStudent);
+                return;
+            }
+        }
+        System.out.println("There are no previous students registered. ");
     }
 }
